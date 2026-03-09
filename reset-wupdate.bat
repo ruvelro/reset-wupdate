@@ -31,7 +31,7 @@ net stop bits
 echo Servicio BITS detenido
 pause
 
-net stop msiserver
+sc stop msiserver
 echo Servicio Instalador de Windows detenido
 pause
 
@@ -53,15 +53,23 @@ echo [3/4] Renombrando carpetas de actualización...
 echo.
 
 REM Renombrar SoftwareDistribution
-cd %systemroot%\SoftwareDistribution
-ren SoftwareDistribution SoftwareDistribution.old
-echo Carpeta SoftwareDistribution renombrada a SoftwareDistribution.old
+cd %systemroot%
+if exist %systemroot%\SoftwareDistribution (
+    ren SoftwareDistribution SoftwareDistribution.old
+    echo Carpeta SoftwareDistribution renombrada a SoftwareDistribution.old
+) else (
+    echo ERROR: Carpeta no encontrada
+)
 pause
 
 REM Renombrar catroot2
-cd %systemroot%\System32\catroot2
-ren catroot2 catroot2.old
-echo Carpeta catroot2 renombrada a catroot2.old
+cd %systemroot%\System32
+if exist %systemroot%\System32\catroot2 (
+    ren catroot2 catroot2.old
+    echo Carpeta catroot2 renombrada a catroot2.old
+) else (
+    echo ERROR: Carpeta no encontrada
+)
 pause
 
 REM ==========================================
@@ -83,7 +91,7 @@ net start bits
 echo Servicio BITS reiniciado
 pause
 
-net start msiserver
+sc start msiserver
 echo Servicio Instalador de Windows reiniciado
 pause
 
