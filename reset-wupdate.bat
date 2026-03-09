@@ -54,21 +54,29 @@ echo.
 
 REM Renombrar SoftwareDistribution
 cd %systemroot%
-ren SoftwareDistribution SoftwareDistribution.old
-if errorlevel 1 (
-    echo ERROR: No se pudo renombrar SoftwareDistribution
+if exist SoftwareDistribution (
+    ren SoftwareDistribution SoftwareDistribution.old
+    if errorlevel 1 (
+        echo ERROR: No se pudo renombrar SoftwareDistribution (permiso denegado o en uso)
+    ) else (
+        echo Carpeta SoftwareDistribution renombrada exitosamente
+    )
 ) else (
-    echo Carpeta SoftwareDistribution renombrada exitosamente
+    echo ERROR: Carpeta SoftwareDistribution no encontrada
 )
 pause
 
 REM Renombrar catroot2
 cd %systemroot%\System32
-ren catroot2 catroot2.old
-if errorlevel 1 (
-    echo ERROR: No se pudo renombrar catroot2
+if exist catroot2 (
+    ren catroot2 catroot2.old
+    if errorlevel 1 (
+        echo ERROR: No se pudo renombrar catroot2 (permiso denegado o en uso)
+    ) else (
+        echo Carpeta catroot2 renombrada exitosamente
+    )
 ) else (
-    echo Carpeta catroot2 renombrada exitosamente
+    echo ERROR: Carpeta catroot2 no encontrada
 )
 pause
 
